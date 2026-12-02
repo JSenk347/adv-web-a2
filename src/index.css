@@ -1,0 +1,5 @@
+@import "tailwindcss";
+/* Placeholder theme: agree the real one at kickoff. */
+@plugin "daisyui" {
+  themes: light --default;
+}
