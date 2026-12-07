@@ -1,7 +1,21 @@
 /**
  * Entry point.
  * @owner Jordan
- * TODO:
- * - import index.css
- * - render <App /> inside the router, DataProvider and FavoritesProvider
+ * TODO: wrap in DataProvider once DataContext.jsx exports it
  */
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import { BrowserRouter } from "react-router";
+import "./index.css";
+import App from "./App";
+import { FavoritesProvider } from "./context/FavoritesContext";
+
+createRoot(document.getElementById("root")).render(
+  <StrictMode>
+    <BrowserRouter>
+      <FavoritesProvider>
+        <App />
+      </FavoritesProvider>
+    </BrowserRouter>
+  </StrictMode>,
+);
