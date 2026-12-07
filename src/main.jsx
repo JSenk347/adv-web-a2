@@ -1,21 +1,23 @@
 /**
  * Entry point.
  * @owner Jordan
- * TODO: wrap in DataProvider once DataContext.jsx exports it
  */
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router";
 import "./index.css";
 import App from "./App";
+import { DataProvider } from "./context/DataContext";
 import { FavoritesProvider } from "./context/FavoritesContext";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <BrowserRouter>
-      <FavoritesProvider>
-        <App />
-      </FavoritesProvider>
+      <DataProvider>
+        <FavoritesProvider>
+          <App />
+        </FavoritesProvider>
+      </DataProvider>
     </BrowserRouter>
   </StrictMode>,
 );
