@@ -8,6 +8,7 @@
 import { useState } from "react";
 import { Route, Routes } from "react-router";
 import Header from "./components/Header";
+import { AboutDialog } from "./components/AboutDialog";
 import Loading from "./components/Loading";
 import { useData } from "./context/DataContext";
 import GalleryView from "./views/GalleryView";
@@ -35,6 +36,7 @@ export default function App() {
           <Route path="/artists" element={<ArtistView />} />
         </Routes>
       )}
+      <AboutDialog open={aboutOpen} onClose={() => setAboutOpen(false)} />
     </div>
   );
 }
