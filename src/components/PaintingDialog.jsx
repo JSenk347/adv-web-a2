@@ -111,7 +111,7 @@ function PaintingDialog({ painting, onClose }) {
 									className={`btn ${isFavorite ? "btn-error" : "btn-primary"}`}
 									onClick={toggleFavorite}
 								>
-									<HeartIcon size={18} />
+									<HeartIcon size={18} weight={isFavorite ? "fill" : "regular"} />
 									{isFavorite ? "Remove from Favorites" : "Add to Favorites"}
 								</button>
 								<form method="dialog">
