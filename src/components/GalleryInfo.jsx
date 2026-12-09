@@ -7,6 +7,7 @@
  */
 import { GlobeIcon, HeartIcon, MapPinIcon } from "@phosphor-icons/react";
 import { useFavorites } from "../context/FavoritesContext";
+import GalleryMap from "./GalleryMap";
 
 export default function GalleryInfo({ gallery, paintingCount }) {
   const { favorites, addFavorite, removeFavorite } = useFavorites();
@@ -59,6 +60,8 @@ export default function GalleryInfo({ gallery, paintingCount }) {
           </a>
         )}
       </div>
+
+      <GalleryMap gallery={gallery} />
     </article>
   );
 }
