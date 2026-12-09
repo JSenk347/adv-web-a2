@@ -27,7 +27,7 @@ const COLUMNS = {
   artist: {
     label: "Artist",
     render: (p) => artistName(p.artist),
-    sortValue: (p) => `${p.artist?.lastName ?? ""} ${p.artist?.firstName ?? ""}`,
+    sortValue: (p) => artistName(p.artist),
   },
   title: { label: "Title", render: (p) => p.title, sortValue: (p) => p.title },
   year: { label: "Year", render: (p) => p.yearOfWork, sortValue: (p) => p.yearOfWork },
