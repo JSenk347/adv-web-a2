@@ -13,20 +13,21 @@
 
 import { useEffect, useState } from "react";
 import { CaretDownIcon, CaretUpIcon, CaretUpDownIcon } from "@phosphor-icons/react";
-import { paintingImg } from "../utils/images.js";
+import { PaintingImage } from "./PaintingImage.jsx";
+import { artistName } from "../utils/painting.js";
 
 // interface for columns: what we render, as well as what we are sorting by 
 const COLUMNS = {
   thumb: {
     label: "",
     render: (p) => (
-      <PaintingImage painting={p} />
+      <PaintingImage painting={p} size="w_100" square className="size-10 rounded object-cover" />
     ),
   },
   artist: {
     label: "Artist",
     render: (p) => artistName(p.artist),
-    sortValue: (p) => `${p.artist?.lastName ?? ""} ${p.artist?.firstName ?? ""}`,
+    sortValue: (p) => artistName(p.artist),
   },
   title: { label: "Title", render: (p) => p.title, sortValue: (p) => p.title },
   year: { label: "Year", render: (p) => p.yearOfWork, sortValue: (p) => p.yearOfWork },
@@ -41,21 +42,6 @@ const COLUMNS = {
     render: (p) => (p.width && p.height ? `${p.width} × ${p.height}` : ""),
   },
 };
-
-function PaintingImage({ painting }) {
-  return (
-    <img
-      src={paintingImg(painting.imageFileName, "w_100", true)}
-      alt={painting.title}
-      loading="lazy"
-      className="size-10 rounded object-cover"
-    />
-  );
-}
-
-function artistName(artist) {
-  return [artist?.firstName, artist?.lastName].filter(Boolean).join(" ");
-}
 
 export function PaintingTable({
   paintings,
@@ -143,7 +129,7 @@ export function PaintingTable({
               key={p.paintingID}
               tabIndex={0}
               className="hover cursor-pointer"
-              onClick={() => onSelect?.(p)}
+              onClick={() => onSelect(p)}
               onKeyDown={(e) => handleKeyDown(e, p)}
             >
               {columns.map((id) => (
