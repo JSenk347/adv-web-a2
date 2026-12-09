@@ -29,4 +29,33 @@ function artistName(artist) {
   return [artist?.firstName, artist?.lastName].filter(Boolean).join(" ");
 }
 
-export { artistName, dominantColors };
+/**
+ * Applies a filter to a list of paintings.
+ * @param {object[]} paintings
+ * @param {string} filterBy ("title" | "artist" | "gallery" | "genre" | "year")
+ * @param {string | number | null} filterValue (title, artistName, gallery, genre, year with less/greater)
+ * @param {string} filterType ("less" | "greater" | "")
+ * @returns
+ */
+function applyFilter(paintings, filterBy, filterValue, filterType) {
+  switch(filterBy) {
+    case "title":
+      return paintings.filter(p => p.title.toLowerCase().includes(filterValue.toLowerCase()));
+    case "artist":
+      return paintings.filter(p => artistName(p.artist) === filterValue);
+    case "gallery":
+      return paintings.filter(p => p.gallery.galleryName === filterValue);
+    case "genre":
+      return paintings.filter(p => p.genres.some(g => g.genreName === filterValue));
+    case "year":
+      if (filterType === "less") {
+        return paintings.filter(p => p.yearOfWork < filterValue);
+      } else {
+        return paintings.filter(p => p.yearOfWork >= filterValue);
+      }
+    default:
+      return paintings;
+  }
+}
+
+export { artistName, dominantColors, applyFilter };
