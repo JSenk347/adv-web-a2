@@ -26,4 +26,12 @@ function artistImg(artistId, size="w_255") {
     return `https://res.cloudinary.com/funwebdev/image/upload/${size}/art/artists/${artistId}.jpg`;
 }
 
-export { paintingImg, artistImg };
+/**
+ * Starts downloading an image into the browser cache without rendering it.
+ * @param {string} url - The image URL.
+ */
+function preloadImage(url) {
+    new Image().src = url;
+}
+
+export { paintingImg, artistImg, preloadImage };
