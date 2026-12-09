@@ -6,13 +6,14 @@
  */
 
 /**
- * Parses a painting's jsonAnnotations into its dominant colours.
- * @param {object} painting - Painting with a raw jsonAnnotations JSON string.
+ * Reads a painting's dominant colours from its jsonAnnotations.
+ * @param {object} painting - Painting whose jsonAnnotations is an object (Supabase jsonb) or a JSON string.
  * @returns {{ web: string, name: string }[]} Empty when annotations are missing or invalid.
  */
 function dominantColors(painting) {
   try {
-    const annotations = JSON.parse(painting?.jsonAnnotations ?? "{}");
+    const raw = painting?.jsonAnnotations ?? {};
+    const annotations = typeof raw === "string" ? JSON.parse(raw) : raw;
     return (annotations.dominantColors ?? []).map(({ web, name }) => ({ web, name }));
   } catch {
     return [];
