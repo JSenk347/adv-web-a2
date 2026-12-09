@@ -12,6 +12,7 @@ import Loading from "./components/Loading";
 import { useData } from "./context/DataContext";
 import GalleryView from "./views/GalleryView";
 import ArtistView from "./views/ArtistView";
+import PaintingFilterView from "./views/PaintingFilterView";
 
 export default function App() {
   const { loading, error } = useData();
@@ -30,6 +31,7 @@ export default function App() {
       {!loading && !error && (
         <Routes>
           <Route path="/" element={<GalleryView />} />
+          <Route path="/paintings" element={<PaintingFilterView />} />
           <Route path="/artists" element={<ArtistView />} />
         </Routes>
       )}
