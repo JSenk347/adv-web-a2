@@ -11,10 +11,13 @@
 
 // stuff could still be styled later better
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { CaretDownIcon, CaretUpIcon, CaretUpDownIcon } from "@phosphor-icons/react";
 import { PaintingImage } from "./PaintingImage.jsx";
 import { artistName } from "../utils/painting.js";
+import { paintingImg, preloadImage } from "../utils/images.js";
+
+const PRELOAD_DEBOUNCE_MS = 100;
 
 // interface for columns: what we render, as well as what we are sorting by 
 const COLUMNS = {
@@ -58,6 +61,21 @@ export function PaintingTable({
     setSort((s) =>
       s.key === key ? { key, dir: s.dir === "asc" ? "desc" : "asc" } : { key, dir: "asc" },
     );
+  }
+
+  // Debounced preloading of the image so the dialog isn't choppy
+  const preloadTimer = useRef(null);
+
+  function preloadDebounce(painting) {
+    clearTimeout(preloadTimer.current);
+    preloadTimer.current = setTimeout(
+      () => preloadImage(paintingImg(painting.imageFileName, "w_500")),
+      PRELOAD_DEBOUNCE_MS,
+    );
+  }
+
+  function cancelPreload() {
+    clearTimeout(preloadTimer.current);
   }
 
   function handleKeyDown(e, painting) {
@@ -131,6 +149,9 @@ export function PaintingTable({
               className="hover cursor-pointer"
               onClick={() => onSelect(p)}
               onKeyDown={(e) => handleKeyDown(e, p)}
+              onPointerEnter={() => preloadDebounce(p)}
+              onPointerLeave={cancelPreload}
+              onFocus={() => preloadDebounce(p)}
             >
               {columns.map((id) => (
                 <td key={id}>{COLUMNS[id].render(p)}</td>
