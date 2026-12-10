@@ -1,20 +1,17 @@
 /**
  * Top navigation bar.
  * @owner Jordan
- * Props: onFavorites, onAbout — App owns the dialog state.
+ * Props: view, onNavigate(view), onFavorites, onAbout — App owns the view and dialog state.
  */
-import { useLocation, useNavigate } from "react-router";
 import { useFavorites } from "../context/FavoritesContext";
 
 const VIEWS = [
-  { to: "/artists", label: "Artists" },
-  { to: "/paintings", label: "Paintings" },
-  { to: "/", label: "Galleries" },
+  { to: "artists", label: "Artists" },
+  { to: "paintings", label: "Paintings" },
+  { to: "galleries", label: "Galleries" },
 ];
 
-export default function Header({ onFavorites, onAbout }) {
-  const { pathname } = useLocation();
-  const navigate = useNavigate();
+export default function Header({ view, onNavigate, onFavorites, onAbout }) {
   const { count } = useFavorites();
 
   return (
@@ -28,8 +25,8 @@ export default function Header({ onFavorites, onAbout }) {
           <button
             key={to}
             className="btn btn-sm"
-            disabled={pathname === to}
-            onClick={() => navigate(to)}
+            disabled={view === to}
+            onClick={() => onNavigate(to)}
           >
             {label}
           </button>
