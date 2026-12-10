@@ -10,7 +10,7 @@ export default function GalleryList({ galleries, selectedId, onSelect }) {
   const sorted = galleries.toSorted((a, b) => a.galleryName.localeCompare(b.galleryName));
 
   return (
-    <nav aria-label="Galleries" className="flex min-h-0 flex-col">
+    <nav className="flex min-h-0 flex-col">
       <h2 className="px-4 pt-4 pb-2 text-xs font-semibold uppercase tracking-wide opacity-60">
         Galleries ({galleries.length})
       </h2>
@@ -20,7 +20,6 @@ export default function GalleryList({ galleries, selectedId, onSelect }) {
             <button
               type="button"
               className={g.galleryId === selectedId ? "menu-active" : ""}
-              aria-current={g.galleryId === selectedId ? "true" : undefined}
               onClick={() => onSelect(g)}
             >
               <span className="flex flex-col items-start">

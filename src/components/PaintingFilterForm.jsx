@@ -156,6 +156,7 @@ function PaintingFilterForm({ paintings, onFilter }) {
             type="number"
             disabled={filterBy !== "year"}
             value={less}
+            min="0"
             onChange={(e) => setLess(e.target.value)}
           />
         </label>
@@ -166,6 +167,7 @@ function PaintingFilterForm({ paintings, onFilter }) {
             disabled={filterBy !== "year"}
             value={greater}
             onChange={(e) => setGreater(e.target.value)}
+            min="0"
           />
         </label>
       </FilterOption>

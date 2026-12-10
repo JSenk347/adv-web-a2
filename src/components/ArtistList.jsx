@@ -15,7 +15,7 @@ export default function ArtistList({ artists, selectedId, onSelect }) {
   const sorted = artists.toSorted((a, b) => listName(a).localeCompare(listName(b)));
 
   return (
-    <nav aria-label="Artists" className="flex min-h-0 flex-col">
+    <nav className="flex min-h-0 flex-col">
       <h2 className="px-4 pt-4 pb-2 text-xs font-semibold uppercase tracking-wide opacity-60">
         Artists ({artists.length})
       </h2>
@@ -25,7 +25,6 @@ export default function ArtistList({ artists, selectedId, onSelect }) {
             <button
               type="button"
               className={a.artistId === selectedId ? "menu-active" : ""}
-              aria-current={a.artistId === selectedId ? "true" : undefined}
               onClick={() => onSelect(a)}
             >
               {listName(a)}

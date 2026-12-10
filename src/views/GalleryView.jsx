@@ -20,17 +20,17 @@ export default function GalleryView() {
   const galleryPaintings = gallery ? paintings.filter((p) => p.galleryID === gallery.galleryId) : [];
 
   return (
-    <main className="grid min-h-0 flex-1 grid-cols-1 lg:grid-cols-[18rem_minmax(0,1fr)_minmax(0,1.4fr)]">
-      <aside className="flex min-h-0 flex-col border-base-300 bg-base-100 lg:border-r">
+    <main className="grid min-h-0 flex-1 grid-cols-[18rem_minmax(0,1fr)_minmax(0,1.4fr)]">
+      <aside className="flex min-h-0 flex-col border-base-300 bg-base-100 border-r">
         <GalleryList galleries={galleries} selectedId={gallery?.galleryId ?? null} onSelect={setGallery} />
       </aside>
 
       {gallery ? (
         <>
-          <section className="min-h-0 overflow-y-auto border-base-300 lg:border-r">
+          <section className="min-h-0 overflow-y-auto border-base-300 border-r">
             <GalleryInfo gallery={gallery} paintingCount={galleryPaintings.length} />
           </section>
-          <section className="flex min-h-0 flex-col" aria-label={`Paintings in ${gallery.galleryName}`}>
+          <section className="flex min-h-0 flex-col">
             <h2 className="px-4 pt-4 pb-2 text-xs font-semibold uppercase tracking-wide opacity-60">Paintings</h2>
             <div className="min-h-0 flex-1 overflow-y-auto">
               <PaintingTable
@@ -44,8 +44,8 @@ export default function GalleryView() {
           </section>
         </>
       ) : (
-        <section className="flex flex-col items-center justify-center gap-3 p-8 text-center opacity-60 lg:col-span-2">
-          <BankIcon size={56} aria-hidden="true" />
+        <section className="flex flex-col items-center justify-center gap-3 p-8 text-center opacity-60 col-span-2">
+          <BankIcon size={56} />
           <p className="text-lg">Select a gallery to see its details and paintings.</p>
         </section>
       )}

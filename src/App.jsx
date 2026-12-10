@@ -31,7 +31,7 @@ export default function App() {
       />
       {loading && <Loading />}
       {error && (
-        <div role="alert" className="alert alert-error m-4">
+        <div className="alert alert-error m-4">
           Could not load data: {error.message}
         </div>
       )}

@@ -70,7 +70,7 @@ function AboutDialog({ open, onClose }) {
 
 				<div className="flex min-h-0 flex-col gap-6 overflow-y-auto px-6 pb-6">
 					<Section title="What Is There To Do?">
-						<ul className="grid gap-4 sm:grid-cols-2">
+						<ul className="grid gap-4 grid-cols-2">
 							{FEATURES.map(({ icon: Icon, title, description }) => (
 								<li key={title} className="flex gap-2 text-sm">
 									<Icon size={20} className="shrink-0 text-primary" />

@@ -20,13 +20,12 @@ export default function Header({ view, onNavigate, onFavorites, onAbout }) {
         <img src="/favicon.svg" alt="" className="w-8 h-8" />
         <span className="text-xl font-bold">Art Dashboard</span>
       </div>
-      <nav className="flex flex-wrap gap-2" aria-label="Main">
+      <nav className="flex flex-wrap gap-2">
         {VIEWS.map(({ to, label }) => (
           <button
             key={to}
             className="btn btn-sm"
             disabled={view === to}
-            aria-current={view === to ? "page" : undefined}
             onClick={() => onNavigate(to)}
           >
             {label}

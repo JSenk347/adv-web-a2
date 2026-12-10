@@ -28,7 +28,7 @@ export default function GalleryInfo({ gallery, paintingCount }) {
       </header>
 
       <div className="flex items-start gap-3">
-        <MapPinIcon size={22} className="mt-0.5 shrink-0 text-primary" aria-hidden="true" />
+        <MapPinIcon size={22} className="mt-0.5 shrink-0 text-primary" />
         <address className="not-italic leading-snug">
           {gallery.galleryAddress && <span className="block">{gallery.galleryAddress}</span>}
           <span className="block opacity-70">
