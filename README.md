@@ -29,7 +29,7 @@ This repository contains the code for a React single-page app for browsing an ar
 
 **Cloudinary** - Painting and artist images
 
-**Vercel** - For deployment - [TODO: add Vercel URL](#)
+**Vercel** - For deployment - [Hosted Site](https://adv-web-a2.vercel.app/)
 
 ## Views
 
