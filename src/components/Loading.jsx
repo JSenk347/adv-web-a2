@@ -4,7 +4,7 @@
  */
 export default function Loading() {
   return (
-    <div className="flex justify-center p-16" role="status" aria-label="Loading">
+    <div className="flex justify-center p-16">
       <span className="loading loading-spinner loading-lg" />
     </div>
   );

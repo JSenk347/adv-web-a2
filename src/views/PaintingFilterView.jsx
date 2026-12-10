@@ -15,8 +15,8 @@ export default function PaintingFilterView() {
   const [filteredPaintings, setFilteredPaintings] = useState(paintings);
 
   return (
-    <main className="grid min-h-0 flex-1 grid-cols-1 lg:grid-cols-[18rem_minmax(0,1fr)]">
-      <aside className="flex min-h-0 flex-col border-base-300 bg-base-100 lg:border-r">
+    <main className="grid min-h-0 flex-1 grid-cols-[18rem_minmax(0,1fr)]">
+      <aside className="flex min-h-0 flex-col border-base-300 bg-base-100 border-r">
         <PaintingFilterForm paintings={paintings} onFilter={setFilteredPaintings} />
       </aside>
 

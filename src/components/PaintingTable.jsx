@@ -113,13 +113,10 @@ export function PaintingTable({
             const label = COLUMNS[id].label;
             if (!sortable.includes(id)) return <th key={id}>{label}</th>;
             return (
-              <th
-                key={id}
-                aria-sort={active ? (sort.dir === "asc" ? "ascending" : "descending") : "none"}
-              >
+              <th key={id}>
                 <button type="button" className="flex items-center gap-1 cursor-pointer" onClick={() => toggleSort(id)}>
                   {label}
-                  <span aria-hidden="true" className={active ? "" : "opacity-50"}>
+                  <span className={active ? "" : "opacity-50"}>
                     {!active ? (
                       <CaretUpDownIcon size={14} />
                     ) : sort.dir === "asc" ? (
